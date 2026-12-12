@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  admin
+  author
+}
+
+enum LessonType {
+  content
+  slides
+}
+
+enum LessonNextButton {
+  course_default
+  always
+  after_all_blocks
+  hidden
+}
+
+enum MediaKind {
+  image
+  video
+  audio
+  captions
+}
+
+model User {
+  id           String    @id @default(uuid()) @db.Char(36)
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  name         String
+  role         UserRole  @default(author)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  sessions     Session[]
+  courses      Course[]
+  media        Media[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String   @id @db.Char(64)
+  userId     String   @map("user_id") @db.Char(36)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastUsedAt DateTime @default(now()) @map("last_used_at")
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Course {
+  id           String    @id @default(uuid()) @db.Char(36)
+  ownerId      String    @map("owner_id") @db.Char(36)
+  owner        User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title        String    @db.VarChar(120)
+  themeColor   String    @default("#0E5A8A") @map("theme_color") @db.Char(7)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  lastOpenedAt DateTime? @map("last_opened_at")
+  lessons      Lesson[]
+
+  @@index([ownerId])
+  @@map("courses")
+}
+
+model Lesson {
+  id          String           @id @default(uuid()) @db.Char(36)
+  courseId    String           @map("course_id") @db.Char(36)
+  course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title       String           @db.VarChar(120)
+  type        LessonType
+  orderNo     Int              @map("order_no")
+  content     Json?
+  authorNotes String?          @map("author_notes") @db.Text
+  hidden      Boolean          @default(false)
+  nextButton  LessonNextButton @default(course_default) @map("next_button")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+
+  @@unique([courseId, orderNo])
+  @@map("lessons")
+}
+
+model Media {
+  id           String    @id @default(uuid()) @db.Char(36)
+  ownerId      String    @map("owner_id") @db.Char(36)
+  owner        User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  kind         MediaKind
+  originalName String    @map("original_name") @db.VarChar(255)
+  storedName   String    @map("stored_name") @db.VarChar(255)
+  mimeType     String    @map("mime_type") @db.VarChar(120)
+  sizeBytes    Int       @map("size_bytes")
+  width        Int?
+  height       Int?
+  durationSec  Float?    @map("duration_sec")
+  altText      String?   @map("alt_text") @db.VarChar(500)
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@index([ownerId, kind])
+  @@index([ownerId, createdAt])
+  @@map("media")
+}

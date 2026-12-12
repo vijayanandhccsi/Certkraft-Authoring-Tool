@@ -1,0 +1,72 @@
+export {
+  buttonObjectDefinition,
+  buttonObjectSchema,
+  ButtonObjectEditorForm,
+  ButtonObjectRender,
+  createDefaultButtonObject,
+  type ButtonSlideObject,
+} from "./objects/button.js";
+export {
+  imageObjectDefinition,
+  imageObjectSchema,
+  ImageObjectEditorForm,
+  ImageObjectRender,
+  createDefaultImageObject,
+  type ImageSlideObject,
+} from "./objects/image.js";
+export {
+  SHAPE_VARIANTS,
+  shapeObjectDefinition,
+  shapeObjectSchema,
+  ShapeObjectEditorForm,
+  ShapeObjectRender,
+  createDefaultShapeObject,
+  type ShapeSlideObject,
+  type ShapeVariant,
+} from "./objects/shape.js";
+export {
+  textObjectDefinition,
+  textObjectSchema,
+  TextObjectEditorForm,
+  TextObjectRender,
+  createDefaultTextObject,
+  type TextSlideObject,
+} from "./objects/text.js";
+export { renderSlideInlineText } from "./inline-format.js";
+export {
+  ALL_SLIDE_OBJECT_DEFINITIONS,
+  collectSlidesMediaIds,
+  createDefaultSlide,
+  createDefaultSlideObject,
+  createDefaultSlidesContent,
+  duplicateSlide,
+  duplicateSlideObject,
+  extractSlidesMediaReferences,
+  formatSlidesValidationError,
+  renderSlideObject,
+  renderSlideObjectEditorForm,
+  slideBackgroundSchema,
+  slideObjectSchema,
+  slideSchema,
+  slidesLessonContentSchema,
+  validateSlidesMediaReferences,
+  type Slide,
+  type SlideBackground,
+  type SlideMediaReference,
+  type SlideObject,
+  type SlidesLessonContent,
+  type SlidesMediaValidationResult,
+} from "./slide-schema.js";
+export {
+  createSlideUuid,
+  HEX_COLOR_REGEX,
+  slideObjectCommonShape,
+  STAGE_HEIGHT,
+  STAGE_WIDTH,
+  type PickedSlideMedia,
+  type SlideMediaPickRequest,
+  type SlideObjectDefinition,
+  type SlideObjectEditorFormProps,
+  type SlideObjectRenderProps,
+  type SlideObjectType,
+} from "./types.js";
